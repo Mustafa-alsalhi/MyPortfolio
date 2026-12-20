@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.85);
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-primary: #0284c7;
+  --accent-secondary: #0ea5e9;
+  --grid-dot: rgba(15, 23, 42, 0.08);
+  --glow-color: rgba(2, 132, 199, 0.14);
+}
+
+:root.dark {
+  --bg-primary: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-elevated: rgba(17, 24, 39, 0.78);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #0ea5e9;
+  --grid-dot: rgba(148, 163, 184, 0.12);
+  --glow-color: rgba(56, 189, 248, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  [dir="rtl"] .font-mono-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+/* Subtle dot-grid background with radial mask */
+.bg-hero-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+}
+
+/* Ambient slow drift glow */
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.ambient-glow {
+  animation: ambientDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle keyword shimmer */
+@keyframes keywordShimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--accent-primary) 0%,
+    var(--accent-primary) 38%,
+    #7dd3fc 50%,
+    var(--accent-primary) 62%,
+    var(--accent-primary) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: keywordShimmer 7s linear infinite;
+}
+
+/* Staggered Hero entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated SVG flow beam */
+@keyframes beamFlow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-beam {
+  stroke-dasharray: 6 10;
+  animation: beamFlow 1.8s linear infinite;
+}
+
+/* Pointer-tracking spotlight border on hover-capable devices */
+.spotlight-card {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      var(--glow-color),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-glow,
+  .text-shimmer,
+  .hero-stagger,
+  .svg-beam {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

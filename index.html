@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مصطفى الصالحي | CodeMSA — Full Stack React &amp; .NET Developer</title>
+    <meta
+      name="description"
+      content="مصطفى محمد ياسين صالح (Mustafa Alsalhi | CodeMSA) — مطور برمجيات متكامل Full Stack React &amp; .NET Developer. بناء أنظمة ERP ومحاسبة قيد مزدوج، تطبيقات ويب حديثة، وواجهات ASP.NET Core وفق Clean Architecture."
+    />
+    <meta
+      name="keywords"
+      content="Mustafa Alsalhi, CodeMSA, Full Stack Developer, React, TypeScript, ASP.NET Core, .NET, Clean Architecture, ERP, SQL Server, Flutter"
+    />
+    <meta name="author" content="Mustafa Mohammed Yaseen Saleh (CodeMSA)" />
+    <meta name="theme-color" content="#0B1120" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="CodeMSA — Mustafa Alsalhi" />
+    <meta
+      property="og:title"
+      content="Mustafa Alsalhi | CodeMSA — Full Stack React &amp; .NET Developer"
+    />
+    <meta
+      property="og:description"
+      content="Building end-to-end enterprise systems, double-entry ERP platforms, and modern React &amp; ASP.NET Core applications with Clean Architecture."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mustafa Alsalhi | CodeMSA — Full Stack React &amp; .NET Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Full Stack React &amp; .NET Developer specializing in enterprise ERP systems, Clean Architecture, and modern web &amp; mobile applications."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-Flash Theme & Language Initialization -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        var lang = 'ar';
+        try {
+          var savedTheme = localStorage.getItem('codemsa_theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            theme = savedTheme;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+          ) {
+            theme = 'dark';
+          }
+          var savedLang = localStorage.getItem('codemsa_lang');
+          if (savedLang === 'en' || savedLang === 'ar') {
+            lang = savedLang;
+          }
+        } catch (e) {
+          // Fallback to defaults when storage is unavailable
+        }
+
+        if (theme === 'dark') {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        root.style.colorScheme = theme;
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mustafa Mohammed Yaseen Saleh",
+        "alternateName": ["Mustafa Alsalhi", "CodeMSA"],
+        "jobTitle": "Full Stack React & .NET Developer",
+        "url": "https://github.com/Mustafa-alsalhi",
+        "sameAs": ["https://github.com/Mustafa-alsalhi"],
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "ASP.NET Core",
+          "C#",
+          "SQL Server",
+          "Clean Architecture",
+          "ERP Systems",
+          "Flutter"
+        ]
+      }
+    </script>
+  </head>
+  <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
